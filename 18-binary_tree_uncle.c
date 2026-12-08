@@ -36,7 +36,7 @@ binary_tree_t *binary_tree_uncle(binary_tree_t *node)
 	binary_tree_t *uncle;
 
 	if (node == NULL)
-		return (NULL)
+		return (NULL);
 	uncle = binary_tree_sibling(node->parent);
 	if (uncle == NULL)
 		return (NULL);
