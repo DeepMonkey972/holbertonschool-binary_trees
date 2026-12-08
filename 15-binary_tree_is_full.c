@@ -14,15 +14,20 @@ int binary_tree_is_full(const binary_tree_t *tree)
 
 	if (tree == NULL)
 		return (0);
-	if (tree->parent == NULL)
+	if (tree->left == NULL && tree->right != NULL)
 		return (0);
-	if (tree->left == NULL || tree->right == NULL)
+	if (tree->left != NULL && tree->right == NULL)
 		return (0);
+
 	if (tree->left == NULL && tree->right == NULL)
 		return (1);
 	if (tree->left != NULL && tree->right != NULL)
+	{
+		left = binary_tree_is_full(tree->left);
+		right = binary_tree_is_full(tree->right);
+	}
+	if (left == right)
 		return (1);
-	left = binary_tree_is_full(tree->left);
-	right = binary_tree_is_full(tree->right);
-	return (left + right - 1);
+	else
+		return (0);
 }
